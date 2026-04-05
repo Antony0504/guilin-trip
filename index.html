@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桂林团建 · 2026.04.15-19</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: {
+                            50: '#f8f9fa',
+                            100: '#e9ecef',
+                            200: '#dee2e6',
+                            300: '#ced4da',
+                            400: '#adb5bd',
+                            500: '#6c757d',
+                            600: '#495057',
+                            700: '#343a40',
+                            800: '#212529',
+                            900: '#121416',
+                        },
+                        jade: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        mist: '#f5f5f0',
+                        bamboo: '#7c9a6d',
+                        stone: '#8b8680',
+                        sunset: '#e8845c',
+                        river: '#4a90a4',
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', 'serif'],
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-up': 'fadeUp 1s ease-out forwards',
+                        'ink-spread': 'inkSpread 2s ease-out forwards',
+                        'mist-flow': 'mistFlow 20s linear infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        inkSpread: {
+                            '0%': { transform: 'scale(0)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '0.1' },
+                        },
+                        mistFlow: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .ink-wash {
+            background: linear-gradient(135deg, #f5f5f0 0%, #e8e6e1 50%, #d4d0c8 100%);
+        }
+        .mountain-silhouette {
+            clip-path: polygon(0% 100%, 15% 60%, 25% 75%, 35% 45%, 50% 70%, 65% 40%, 80% 65%, 100% 50%, 100% 100%);
+        }
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        .ink-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,0,0,0.15) 0%, transparent 70%);
+            filter: blur(1px);
+        }
+        .brush-stroke {
+            position: relative;
+        }
+        .brush-stroke::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #7c9a6d, transparent);
+            opacity: 0.6;
+        }
+        .day-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #7c9a6d, #4a90a4);
+            border-radius: 2px;
+        }
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #7c9a6d;
+            border: 3px solid #f5f5f0;
+            box-shadow: 0 0 0 2px #7c9a6d;
+        }
+        .timeline-line {
+            width: 2px;
+            background: linear-gradient(180deg, #7c9a6d, transparent);
+        }
+        .highlight-badge {
+            background: linear-gradient(135deg, #7c9a6d, #4a90a4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .photo-frame {
+            position: relative;
+        }
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+        .checklist-item {
+            transition: all 0.2s;
+        }
+        .checklist-item:hover {
+            background: rgba(124, 154, 109, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-mist text-ink-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-ink-800 flex items-center justify-center">
+                        <span class="text-white font-serif text-lg">团</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg tracking-widest text-ink-800">桂林团建</span>
+                        <span class="text-xs text-ink-400 ml-2">04.15-19</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#overview" class="text-ink-600 hover:text-ink-900 transition-colors text-sm">行程概览</a>
+                    <a href="#itinerary" class="text-ink-600 hover:text-ink-900 transition-colors text-sm">每日行程</a>
+                    <a href="#checklist" class="text-ink-600 hover:text-ink-900 transition-colors text-sm">行前清单</a>
+                    <a href="#food" class="text-ink-600 hover:text-ink-900 transition-colors text-sm">美食打卡</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Ink Effects -->
+        <div class="absolute inset-0 ink-wash"></div>
+        <div class="absolute top-20 left-10 w-64 h-64 ink-dot animate-ink-spread" style="animation-delay: 0.5s;"></div>
+        <div class="absolute bottom-40 right-20 w-96 h-96 ink-dot animate-ink-spread" style="animation-delay: 1s;"></div>
+        
+        <!-- Mist Layer -->
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-1/3 w-full h-32 bg-gradient-to-r from-transparent via-white to-transparent animate-mist-flow"></div>
+            <div class="absolute top-1/2 w-full h-24 bg-gradient-to-r from-transparent via-white to-transparent animate-mist-flow" style="animation-delay: -10s;"></div>
+        </div>
+
+        <!-- Mountain Silhouettes -->
+        <div class="absolute bottom-0 left-0 right-0 h-96">
+            <svg class="w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#343a40;stop-opacity:0.3" />
+                        <stop offset="100%" style="stop-color:#212529;stop-opacity:0.8" />
+                    </linearGradient>
+                </defs>
+                <path d="M0,400 L0,250 Q100,150 200,220 T400,180 T600,240 T800,160 T1000,200 T1200,140 T1440,220 L1440,400 Z" fill="url(#mountainGrad)"/>
+                <path d="M0,400 L0,300 Q150,220 300,280 T600,240 T900,290 T1200,250 T1440,300 L1440,400 Z" fill="url(#mountainGrad)" opacity="0.5"/>
+            </svg>
+        </div>
+
+        <!-- Main Content -->
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <div class="mb-6 animate-fade-up">
+                <span class="inline-block px-5 py-2 bg-bamboo/10 rounded-full text-bamboo text-xs tracking-widest mb-6">
+                    TEAM OUTING · 2026
+                </span>
+            </div>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-ink-900 mb-4 animate-fade-up" style="animation-delay: 0.2s;">
+                桂林
+            </h1>
+            <div class="flex items-center justify-center space-x-4 mb-6 animate-fade-up" style="animation-delay: 0.4s;">
+                <div class="h-px w-12 bg-ink-400"></div>
+                <p class="font-serif text-xl md:text-2xl text-ink-600 tracking-[0.2em]">山水甲天下</p>
+                <div class="h-px w-12 bg-ink-400"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6 mb-8 animate-fade-up" style="animation-delay: 0.5s;">
+                <div class="flex items-center space-x-2 text-ink-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <span class="text-sm">4月15日 - 19日</span>
+                </div>
+                <div class="flex items-center space-x-2 text-ink-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span class="text-sm">5天4晚</span>
+                </div>
+                <div class="flex items-center space-x-2 text-ink-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span class="text-sm">名江酒店</span>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 mb-10 animate-fade-up" style="animation-delay: 0.6s;">
+                <div class="px-4 py-2 bg-white/60 backdrop-blur rounded-lg border border-ink-200">
+                    <span class="text-xs text-ink-400 block">去程航班</span>
+                    <span class="font-serif text-ink-800">JD5745</span>
+                </div>
+                <div class="px-4 py-2 bg-white/60 backdrop-blur rounded-lg border border-ink-200">
+                    <span class="text-xs text-ink-400 block">返程航班</span>
+                    <span class="font-serif text-ink-800">JD5746</span>
+                </div>
+            </div>
+            <p class="text-ink-500 text-lg max-w-2xl mx-auto leading-relaxed animate-fade-up" style="animation-delay: 0.7s;">
+                不赶路 · 不早起 · 主打松弛感
+            </p>
+            <div class="mt-10 animate-fade-up" style="animation-delay: 0.8s;">
+                <a href="#overview" class="inline-flex items-center space-x-2 text-ink-700 hover:text-ink-900 transition-colors group">
+                    <span class="text-sm tracking-wider">查看行程</span>
+                    <svg class="w-5 h-5 transform group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="absolute top-1/4 right-10 md:right-20 animate-float opacity-60">
+            <div class="vertical-text font-serif text-ink-400 text-sm tracking-widest">
+                人在画中游
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-bamboo text-sm tracking-widest uppercase mb-4 block">Overview</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-ink-900 mb-6">行程概览</h2>
+                <p class="text-ink-500 max-w-xl mx-auto">5天4晚，松弛有度，山水之间感受团队默契</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="scroll-reveal day-card bg-mist rounded-xl p-6 border border-ink-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-bamboo text-xs tracking-wider">DAY 1</span>
+                        <span class="text-ink-400 text-xs">4.15 周三</span>
+                    </div>
+                    <h3 class="font-serif text-xl text-ink-900 mb-2">抵达桂林</h3>
+                    <p class="text-ink-500 text-sm mb-3">航班 JD5745 · 18:05-20:20</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">✈️ 落地</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🚗 租车</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🏨 入住</span>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal day-card bg-mist rounded-xl p-6 border border-ink-100" style="transition-delay: 0.1s;">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-bamboo text-xs tracking-wider">DAY 2</span>
+                        <span class="text-ink-400 text-xs">4.16 周四</span>
+                    </div>
+                    <h3 class="font-serif text-xl text-ink-900 mb-2">漓江游船</h3>
+                    <p class="text-ink-500 text-sm mb-3">12:05发船 · 4h精华段</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🚢 游船</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🌃 西街</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🍜 夜市</span>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal day-card bg-mist rounded-xl p-6 border border-ink-100" style="transition-delay: 0.2s;">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-bamboo text-xs tracking-wider">DAY 3</span>
+                        <span class="text-ink-400 text-xs">4.17 周五</span>
+                    </div>
+                    <h3 class="font-serif text-xl text-ink-900 mb-2">阳朔自驾</h3>
+                    <p class="text-ink-500 text-sm mb-3">遇龙河竹筏 · 十里画廊</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🛶 竹筏</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🎭 印象刘三姐</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🃏 狼人杀</span>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal day-card bg-mist rounded-xl p-6 border border-ink-100" style="transition-delay: 0.3s;">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-bamboo text-xs tracking-wider">DAY 4</span>
+                        <span class="text-ink-400 text-xs">4.18 周六</span>
+                    </div>
+                    <h3 class="font-serif text-xl text-ink-900 mb-2">市区漫游</h3>
+                    <p class="text-ink-500 text-sm mb-3">象鼻山 · 靖江王府 · 夜景</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🐘 象鼻山</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🏯 王府</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🌃 两江四湖</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 scroll-reveal">
+                <div class="day-card bg-mist rounded-xl p-6 border border-ink-100 max-w-md mx-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sunset text-xs tracking-wider">DAY 5</span>
+                        <span class="text-ink-400 text-xs">4.19 周日</span>
+                    </div>
+                    <h3 class="font-serif text-xl text-ink-900 mb-2">自由时光</h3>
+                    <p class="text-ink-500 text-sm mb-3">苗族写真 · 逛吃 · 返程 JD5746</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">📸 苗族写真</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">🛍️ 伴手礼</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs text-ink-600">✈️ 返程</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Itinerary Section -->
+    <section id="itinerary" class="py-24 bg-ink-50 relative">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-bamboo text-sm tracking-widest uppercase mb-4 block">Itinerary</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-ink-900 mb-6">每日行程</h2>
+            </div>
+
+            <!-- DAY 1 -->
+            <div class="scroll-reveal mb-16">
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-ink-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-full bg-ink-800 flex items-center justify-center">
+                                <span class="text-white font-serif text-lg">1</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-2xl text-ink-900">抵达桂林</h3>
+                                <p class="text-ink-400 text-sm">4月15日 周三</p>
+                            </div>
+                        </div>
+                        <span class="px-4 py-2 bg-ink-100 rounded-full text-ink-500 text-sm">航班 JD5745</span>
+                    </div>
+                    <div class="space-y-4 ml-7 border-l-2 border-ink-200 pl-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">航班落地</span>
+                                    <span class="text-ink-400 text-sm">18:05 - 20:20</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">桂林两江国际机场，大家各自拼车前往租车点</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">取车</span>
+                                    <span class="text-ink-400 text-sm">20:20 - 21:00</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">租车地点：两江机场店，站内取还</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">前往酒店</span>
+                                    <span class="text-ink-400 text-sm">21:00 - 21:50</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">车程约50分钟，酒店地址：七星区临江路240号</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">办理入住</span>
+                                    <span class="text-ink-400 text-sm">21:50 - 22:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">名江酒店（两江四湖象鼻山店），放行李休息</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 2 -->
+            <div class="scroll-reveal mb-16">
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-ink-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-full bg-river flex items-center justify-center">
+                                <span class="text-white font-serif text-lg">2</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-2xl text-ink-900">漓江游船 + 西街夜市</h3>
+                                <p class="text-ink-400 text-sm">4月16日 周四 · 核心行程日</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 ml-7 border-l-2 border-ink-200 pl-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #4a90a4; box-shadow: 0 0 0 2px #4a90a4;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">自然醒 + 早餐</span>
+                                    <span class="text-ink-400 text-sm">09:00 - 10:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">不早起！睡到自然醒，酒店早餐</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #4a90a4; box-shadow: 0 0 0 2px #4a90a4;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">集合出发</span>
+                                    <span class="text-ink-400 text-sm">10:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">酒店门口集合，驱车前往码头（车程40min）</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #4a90a4; box-shadow: 0 0 0 2px #4a90a4;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800 highlight-badge font-semibold">漓江游船</span>
+                                    <span class="text-ink-400 text-sm">12:05 - 16:05</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">4小时精华段：九马画山、黄布倒影（20元背景），船上可备零食</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #4a90a4; box-shadow: 0 0 0 2px #4a90a4;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">回酒店休整</span>
+                                    <span class="text-ink-400 text-sm">17:00 - 18:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">回酒店放行李，简单休整</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #4a90a4; box-shadow: 0 0 0 2px #4a90a4;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">夜游西街</span>
+                                    <span class="text-ink-400 text-sm">19:30 - 22:00</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">逛吃逛吃：啤酒鱼、芒果花、竹筒饭...</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #4a90a4; box-shadow: 0 0 0 2px #4a90a4;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">返回酒店</span>
+                                    <span class="text-ink-400 text-sm">22:00 - 23:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 3 -->
+            <div class="scroll-reveal mb-16">
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-ink-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-full bg-bamboo flex items-center justify-center">
+                                <span class="text-white font-serif text-lg">3</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-2xl text-ink-900">阳朔一日游</h3>
+                                <p class="text-ink-400 text-sm">4月17日 周五 · 自驾日</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 ml-7 border-l-2 border-ink-200 pl-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">出发前往阳朔</span>
+                                    <span class="text-ink-400 text-sm">08:30 - 09:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">驱车前往遇龙河（车程约1h）</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800 highlight-badge font-semibold">遇龙河竹筏漂流</span>
+                                    <span class="text-ink-400 text-sm">09:30 - 11:00</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">推荐"金龙桥-旧县"段，风景最美，需提前预约</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">十里画廊自驾</span>
+                                    <span class="text-ink-400 text-sm">11:00 - 12:00</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">随停随拍，自由感受</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">农家乐午餐</span>
+                                    <span class="text-ink-400 text-sm">12:00 - 13:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">农家土鸡、田园时蔬</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">景点自选</span>
+                                    <span class="text-ink-400 text-sm">13:30 - 15:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">相公山 / 大榕树 / 月亮山，选1-2个即可</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">自由活动</span>
+                                    <span class="text-ink-400 text-sm">15:30 - 18:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">咖啡下午茶 or 回酒店休息，弹性安排</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">《印象刘三姐》</span>
+                                    <span class="text-ink-400 text-sm">19:30 - 21:00</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">张艺谋导演实景演出，自愿参加，票价约180元</p>
+                                <span class="inline-block mt-1 px-3 py-1 bg-sunset/10 text-sunset rounded-full text-xs">可选</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">狼人杀/打牌</span>
+                                    <span class="text-ink-400 text-sm">21:00 后</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">回酒店桌游时光 🃏</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 4 -->
+            <div class="scroll-reveal mb-16">
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-ink-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-full bg-ink-600 flex items-center justify-center">
+                                <span class="text-white font-serif text-lg">4</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-2xl text-ink-900">市区经典游</h3>
+                                <p class="text-ink-400 text-sm">4月18日 周六 · 轻松日</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 ml-7 border-l-2 border-ink-200 pl-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #6c757d; box-shadow: 0 0 0 2px #6c757d;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">自然醒 + 早餐</span>
+                                    <span class="text-ink-400 text-sm">09:00 - 09:30</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #6c757d; box-shadow: 0 0 0 2px #6c757d;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">象鼻山</span>
+                                    <span class="text-ink-400 text-sm">09:30 - 11:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">桂林城徽，免费参观，必打卡</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #6c757d; box-shadow: 0 0 0 2px #6c757d;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">日月双塔</span>
+                                    <span class="text-ink-400 text-sm">12:00 - 13:00</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">外观拍照为主，夜景更美</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #6c757d; box-shadow: 0 0 0 2px #6c757d;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">午餐</span>
+                                    <span class="text-ink-400 text-sm">13:00 - 14:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">推荐：椿记烧鹅、小南国</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #6c757d; box-shadow: 0 0 0 2px #6c757d;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">靖江王府 + 独秀峰</span>
+                                    <span class="text-ink-400 text-sm">14:30 - 16:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">明代王府，登高望远，门票约100元</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #6c757d; box-shadow: 0 0 0 2px #6c757d;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">自由活动</span>
+                                    <span class="text-ink-400 text-sm">16:30 - 19:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">回酒店休息 or 自由活动，弹性安排</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #6c757d; box-shadow: 0 0 0 2px #6c757d;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800 highlight-badge font-semibold">两江四湖夜景</span>
+                                    <span class="text-ink-400 text-sm">19:30 - 21:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">灯光夜景非常美，可选步行或游船</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #6c757d; box-shadow: 0 0 0 2px #6c757d;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">东西巷漫步 + 狼人杀</span>
+                                    <span class="text-ink-400 text-sm">21:30 后</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 5 -->
+            <div class="scroll-reveal mb-16">
+                <div class="bg-white rounded-2xl p-8 shadow-sm border-2 border-sunset/20">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-full bg-sunset flex items-center justify-center">
+                                <span class="text-white font-serif text-lg">5</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-2xl text-ink-900">自由时光 + 返程</h3>
+                                <p class="text-ink-400 text-sm">4月19日 周日 · 苗族写真日</p>
+                            </div>
+                        </div>
+                        <span class="px-4 py-2 bg-sunset/10 text-sunset rounded-full text-sm">📸 苗族写真</span>
+                    </div>
+                    <div class="space-y-4 ml-7 border-l-2 border-ink-200 pl-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #e8845c; box-shadow: 0 0 0 2px #e8845c;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">睡到自然醒</span>
+                                    <span class="text-ink-400 text-sm">09:00 - 10:00</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">最后一天享受慢节奏</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #e8845c; box-shadow: 0 0 0 2px #e8845c;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800 highlight-badge font-semibold">苗族/壮族写真拍摄</span>
+                                    <span class="text-ink-400 text-sm">10:00 - 12:00</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">菲娜的计划！穿上民族服饰，在山水间留下最美的瞬间 ✨</p>
+                                <span class="inline-block mt-1 px-3 py-1 bg-sunset/10 text-sunset rounded-full text-xs">推荐体验</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #e8845c; box-shadow: 0 0 0 2px #e8845c;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">最后的桂林美食</span>
+                                    <span class="text-ink-400 text-sm">12:00 - 13:30</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #e8845c; box-shadow: 0 0 0 2px #e8845c;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">买伴手礼</span>
+                                    <span class="text-ink-400 text-sm">13:30 - 15:30</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">桂林三宝、桂花糕、罗汉果、荔浦芋干</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="timeline-dot mt-1 flex-shrink-0" style="background: #e8845c; box-shadow: 0 0 0 2px #e8845c;"></div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-ink-800">还车 + 返程</span>
+                                    <span class="text-ink-400 text-sm">15:30 后</span>
+                                </div>
+                                <p class="text-ink-500 text-sm">还车 → 机场 → 航班 JD5746</p>
+                                <span class="inline-block mt-1 px-4 py-1 bg-ink-100 text-ink-600 rounded-full text-sm">航班 JD5746</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist Section -->
+    <section id="checklist" class="py-24 bg-white relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-bamboo text-sm tracking-widest uppercase mb-4 block">Preparation</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-ink-900 mb-6">行前清单</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="scroll-reveal">
+                    <h3 class="font-serif text-xl text-ink-900 mb-6 flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-bamboo/10 flex items-center justify-center mr-3">
+                            <svg class="w-4 h-4 text-bamboo" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                            </svg>
+                        </span>
+                        统一预订
+                    </h3>
+                    <div class="space-y-3">
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-bamboo focus:ring-bamboo">
+                            <span class="text-ink-700">往返机票（JD5745/5746）</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-bamboo focus:ring-bamboo">
+                            <span class="text-ink-700">酒店预订（4晚：4/15-4/18）</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-bamboo focus:ring-bamboo">
+                            <span class="text-ink-700">漓江游船票（4/16 12:05班次）</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-bamboo focus:ring-bamboo">
+                            <span class="text-ink-700">包车服务（4/16去码头）</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-bamboo focus:ring-bamboo">
+                            <span class="text-ink-700">租车预订（两江机场店）</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-bamboo focus:ring-bamboo">
+                            <span class="text-ink-700">遇龙河竹筏预约</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-bamboo focus:ring-bamboo">
+                            <span class="text-ink-700">印象刘三姐演出票（自愿）</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal">
+                    <h3 class="font-serif text-xl text-ink-900 mb-6 flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-river/10 flex items-center justify-center mr-3">
+                            <svg class="w-4 h-4 text-river" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                        </span>
+                        个人准备
+                    </h3>
+                    <div class="space-y-3">
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-river focus:ring-river">
+                            <span class="text-ink-700">身份证/有效证件</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-river focus:ring-river">
+                            <span class="text-ink-700">舒适运动鞋</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-river focus:ring-river">
+                            <span class="text-ink-700">防晒用品</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-river focus:ring-river">
+                            <span class="text-ink-700">雨具/雨衣（竹筏用）</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-river focus:ring-river">
+                            <span class="text-ink-700">相机/充电宝</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-river focus:ring-river">
+                            <span class="text-ink-700">常用药品（晕车、肠胃药）</span>
+                        </label>
+                        <label class="checklist-item flex items-center space-x-3 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-ink-300 text-river focus:ring-river">
+                            <span class="text-ink-700">薄外套（早晚温差大）</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="py-24 bg-ink-50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full opacity-5">
+            <div class="vertical-text font-serif text-[20rem] text-ink-900">食</div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-bamboo text-sm tracking-widest uppercase mb-4 block">Food Guide</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-ink-900 mb-6">美食打卡</h2>
+                <p class="text-ink-500 max-w-xl mx-auto">桂林的味道，从一碗米粉开始</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="scroll-reveal group cursor-pointer">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-ink-100 card-hover">
+                        <div class="h-40 bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center">
+                            <span class="text-6xl">🍜</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg text-ink-900 mb-2">桂林米粉</h3>
+                            <p class="text-ink-500 text-sm">路边小店最好吃，洁白细嫩，卤水飘香</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal group cursor-pointer" style="transition-delay: 0.1s;">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-ink-100 card-hover">
+                        <div class="h-40 bg-gradient-to-br from-red-100 to-red-50 flex items-center justify-center">
+                            <span class="text-6xl">🐟</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg text-ink-900 mb-2">啤酒鱼</h3>
+                            <p class="text-ink-500 text-sm">阳朔特色，漓江活鱼配啤酒烹制</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal group cursor-pointer" style="transition-delay: 0.2s;">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-ink-100 card-hover">
+                        <div class="h-40 bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center">
+                            <span class="text-6xl">🍵</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg text-ink-900 mb-2">恭城油茶</h3>
+                            <p class="text-ink-500 text-sm">瑶族传统，茶叶生姜捶打而成</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal group cursor-pointer" style="transition-delay: 0.3s;">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-ink-100 card-hover">
+                        <div class="h-40 bg-gradient-to-br from-yellow-100 to-yellow-50 flex items-center justify-center">
+                            <span class="text-6xl">🥩</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg text-ink-900 mb-2">荔浦芋扣肉</h3>
+                            <p class="text-ink-500 text-sm">芋头与五花肉层层相扣，软糯香甜</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 scroll-reveal">
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-ink-100">
+                    <h3 class="font-serif text-lg text-ink-900 mb-4">推荐餐厅</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex items-center justify-between p-3 bg-mist rounded-lg">
+                            <span class="text-ink-700">椿记烧鹅</span>
+                            <span class="text-ink-400 text-sm">桂林连锁，品质稳定</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-mist rounded-lg">
+                            <span class="text-ink-700">小南国</span>
+                            <span class="text-ink-400 text-sm">本地人常去</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-mist rounded-lg">
+                            <span class="text-ink-700">谢三姐啤酒鱼</span>
+                            <span class="text-ink-400 text-sm">阳朔西街必吃</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-mist rounded-lg">
+                            <span class="text-ink-700">阿甘酒家</span>
+                            <span class="text-ink-400 text-sm">性价比不错</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="py-24 bg-ink-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-20 left-10 vertical-text font-serif text-[15rem]">贴</div>
+            <div class="absolute bottom-20 right-10 vertical-text font-serif text-[15rem]">士</div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-bamboo text-sm tracking-widest uppercase mb-4 block">Tips</span>
+                <h2 class="font-serif text-4xl md:text-5xl mb-6">注意事项</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="scroll-reveal bg-ink-800/50 backdrop-blur rounded-xl p-8 border border-ink-700">
+                    <div class="w-12 h-12 rounded-full bg-bamboo/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-bamboo" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl mb-4">天气</h3>
+                    <p class="text-ink-300 text-sm leading-relaxed">
+                        4月桂林气温约 18-28°C，可能多雨，带好雨具。早晚有温差，建议携带薄外套。
+                    </p>
+                </div>
+
+                <div class="scroll-reveal bg-ink-800/50 backdrop-blur rounded-xl p-8 border border-ink-700" style="transition-delay: 0.1s;">
+                    <div class="w-12 h-12 rounded-full bg-bamboo/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-bamboo" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl mb-4">交通</h3>
+                    <p class="text-ink-300 text-sm leading-relaxed">
+                        市区停车较方便，景区有停车场。阳朔部分路段较窄，注意驾驶安全。建议下载离线地图。
+                    </p>
+                </div>
+
+                <div class="scroll-reveal bg-ink-800/50 backdrop-blur rounded-xl p-8 border border-ink-700" style="transition-delay: 0.2s;">
+                    <div class="w-12 h-12 rounded-full bg-bamboo/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-bamboo" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl mb-4">其他</h3>
+                    <p class="text-ink-300 text-sm leading-relaxed">
+                        景区内餐饮价格偏高，可自备零食。竹筏漂流建议轻装，贵重物品放车上。保持团队联系！
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-ink-950 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                        <span class="text-white font-serif text-lg">团</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg tracking-widest">桂林团建</span>
+                        <span class="text-xs text-ink-500 ml-2">2026.04.15-19</span>
+                    </div>
+                </div>
+                <p class="text-ink-500 text-sm">
+                    不赶路 · 不早起 · 主打松弛感
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+            }
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
